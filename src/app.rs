@@ -538,7 +538,8 @@ impl App {
             if let Some(sha256) = sha256 { incident.program.sha256 = sha256; }
             app.keep(incident);
             if first {
-                let (name, frozen, drill) = (incident.program.name.clone(), incident.status == "frozen", incident.drill);
+                let (frozen, drill) = (incident.status == "frozen", incident.drill);
+                let name = if drill { "Faux ransomware".into() } else { incident.program.name.clone() };
                 app.store.note("incident", map! { "incident": id.as_str(), "program": incident.program.path.as_str(), "command": incident.program.command.as_str(), "status": incident.status.as_str() });
                 let title = if drill { "Exercice : l’intrus a mordu" } else if frozen { "Un programme a mordu, il est figé" } else { "Un programme a touché un faux fichier" };
                 app.tell(title.into(), format!("{name}. {}", if frozen { "Il ne peut plus rien faire. Ouvre JudasFile pour décider." } else { "Ouvre JudasFile pour voir ce qu’il a fait." }));
