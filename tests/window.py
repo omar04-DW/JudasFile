@@ -86,6 +86,19 @@ def a_small_window_has_no_sideways_scroll(page, judas):
         assert page.evaluate("document.documentElement.scrollWidth") <= 360, name
 
 
+def the_words_never_cover_the_fish(page, judas):
+    judas.plant(3)
+    page.get_by_role("heading", name="3 leurres à l’affût").wait_for()
+    for width, height in ((1000, 700), (1100, 860), (1280, 720), (1360, 850)):
+        page.set_viewport_size({"width": width, "height": height})
+        right = page.evaluate("Math.max(...[...document.querySelectorAll('.hero > *')].map((part) => part.getBoundingClientRect().right))")
+        assert right <= width / 2, (width, height, right)
+    for width, height in ((929, 973), (390, 844)):
+        page.set_viewport_size({"width": width, "height": height})
+        top = page.evaluate("document.querySelector('h1').getBoundingClientRect().top")
+        assert top > height * 0.35, (width, height, top)
+
+
 TESTS = [value for value in list(globals().values()) if callable(value) and getattr(value, "__code__", None) and value.__code__.co_varnames[:2] == ("page", "judas")]
 
 

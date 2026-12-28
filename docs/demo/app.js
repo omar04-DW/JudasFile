@@ -71,7 +71,7 @@ function render() {
     const incident = state.incidents.find((known) => known.id === id);
     if (incident && !incident.seen) post("seen", { id }).catch(() => {});
   }
-  scene?.look(name === "affaire" && matchMedia("(min-width: 900px)").matches ? "case" : shot, { peep: name === "affaire" });
+  scene?.look(name === "affaire" && !matchMedia("(max-width: 1279px), (max-aspect-ratio: 159/100)").matches ? "case" : shot, { peep: name === "affaire" });
 }
 
 /** The fish plays what has just happened. */
