@@ -135,6 +135,9 @@ extern "system" {
     fn GetExitCodeProcess(process: Raw, code: *mut u32) -> i32;
     fn GetProcessTimes(process: Raw, created: *mut i64, ended: *mut i64, kernel: *mut i64, user: *mut i64) -> i32;
     fn QueryFullProcessImageNameW(process: Raw, flags: u32, path: *mut u16, size: *mut u32) -> i32;
+    fn CreateJobObjectW(security: *const c_void, name: *const u16) -> Raw;
+    fn SetInformationJobObject(job: Raw, class: u32, input: *const c_void, size: u32) -> i32;
+    fn AssignProcessToJobObject(job: Raw, process: Raw) -> i32;
     fn CreateMutexW(security: *const c_void, owner: i32, name: *const u16) -> Raw;
     fn GetSystemTimePreciseAsFileTime(time: *mut i64);
     fn FileTimeToLocalFileTime(utc: *const i64, local: *mut i64) -> i32;
@@ -568,6 +571,25 @@ pub fn kill(pid: Pid) -> io::Result<()> {
     let handle = process(pid, 0x0001)?;
     // SAFETY: the handle has the right to end the process.
     if unsafe { TerminateProcess(handle.0, 1) } != 0 { Ok(()) } else { Err(io::Error::last_os_error()) }
+}
+
+/// Ties a child to our own life: however we end, even killed, Windows ends the child too. Without
+/// this, a frozen child would stay in memory for ever.
+pub fn bind(child: &std::process::Child) -> io::Result<()> {
+    static JOB: std::sync::OnceLock<Handle> = std::sync::OnceLock::new();
+    if JOB.get().is_none() {
+        // SAFETY: plain call. Nobody else has this handle, so Windows closes it when we end.
+        let job = Handle::new(unsafe { CreateJobObjectW(null(), null()) })?;
+        // The 144 bytes of the extended limits. The flags are the third number: end with the last handle.
+        let mut limits = [0u64; 18];
+        limits[2] = 0x2000;
+        // SAFETY: class 9 expects exactly this size.
+        if unsafe { SetInformationJobObject(job.0, 9, limits.as_ptr() as _, 144) } == 0 { return Err(io::Error::last_os_error()); }
+        let _ = JOB.set(job);
+    }
+    let job = JOB.get().expect("just set");
+    // SAFETY: both handles are open.
+    if unsafe { AssignProcessToJobObject(job.0, std::os::windows::io::AsRawHandle::as_raw_handle(child) as Raw) } != 0 { Ok(()) } else { Err(io::Error::last_os_error()) }
 }
 
 // ---------------------------------------------------------------- signatures

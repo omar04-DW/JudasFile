@@ -44,7 +44,13 @@ pub fn clean(home: &Path) {
 
 pub fn intruder(program: &Path, home: &Path) -> io::Result<Child> {
     // 0x08000000: no console window.
-    Command::new(program).arg("--intrus").env("JUDASFILE_HOME", home).creation_flags(0x0800_0000).spawn()
+    let mut child = Command::new(program).arg("--intrus").env("JUDASFILE_HOME", home).creation_flags(0x0800_0000).spawn()?;
+    // It must never outlive JudasFile.
+    if let Err(error) = win::bind(&child) {
+        let _ = child.kill();
+        return Err(error);
+    }
+    Ok(child)
 }
 
 /// The life of the intruder: open each file in alphabetical order, spoil it, rename it.

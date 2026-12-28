@@ -159,7 +159,7 @@ JudasFile plants decoy documents among your real ones and catches the process th
 - **Hardened local UI.** Loopback only, random key passed in the URL fragment, `Host` and `Origin` checks against DNS rebinding, strict CSP, text nodes only.
 - **Hand-written WebGL 2 renderer.** Procedural meshes, GPU skinning, the lure as a shadow-casting point light, analytic in-scattering, HDR with bloom, lens-distorting peephole, adaptive resolution, `prefers-reduced-motion`, and a still picture on software renderers.
 - **A drill that cannot escape.** The simulated ransomware computes its only folder and refuses any file that is not on the list created for it. It writes random bytes and contains no encryption.
-- **Real-attack tests.** 18 scenarios run real processes against real decoys, including scrambling, renaming, deleting, child processes and innocent bystanders.
+- **Real-attack tests.** 19 scenarios run real processes against real decoys, including scrambling, renaming, deleting, child processes and innocent bystanders.
 
 ### Threat model, in short
 

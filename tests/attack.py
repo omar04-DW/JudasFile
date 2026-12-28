@@ -1,5 +1,6 @@
 """Real programs attack real decoys, in a throwaway folder. Needs only Python and Windows."""
 
+import ctypes
 import json
 import subprocess
 import sys
@@ -142,6 +143,20 @@ def the_drill_loses_nothing(judas):
     assert state["total"] == 40 and state["lost"] == 0, state
     judas.post("decide", id=incident["id"], choice="kill")
     assert not (judas.data / "Exercice").exists() and judas.state()["decoys"] == []
+
+
+def the_intruder_ends_with_the_program(judas):
+    judas.post("drill")
+    incident = judas.incident(lambda incident: incident["drill"] and incident["status"] == "frozen")
+    kernel = ctypes.WinDLL("kernel32")
+    kernel.OpenProcess.restype = ctypes.c_void_p
+    # 0x100000: only the right to wait for its end.
+    intruder = ctypes.c_void_p(kernel.OpenProcess(0x100000, False, incident["program"]["pid"]))
+    assert intruder and kernel.WaitForSingleObject(intruder, 0) != 0, "it should still be there, frozen"
+    judas.stop()
+    ended = kernel.WaitForSingleObject(intruder, 5000) == 0
+    kernel.CloseHandle(intruder)
+    assert ended, "the frozen intruder has outlived the program"
 
 
 def without_protection_the_drill_loses_everything(judas):
