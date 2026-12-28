@@ -1,0 +1,20 @@
+[package]
+name = "judasfile"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Decoy files that freeze the program touching them, before it reads a single byte"
+license = "MIT"
+repository = "https://github.com/omar04-DW/JudasFile"
+publish = false
+
+# No dependency on purpose: a security tool should be short enough to be read.
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# A guard that crashes must let go of every file it holds: the process ends at once.
+panic = "abort"
