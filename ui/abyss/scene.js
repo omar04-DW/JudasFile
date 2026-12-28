@@ -12,6 +12,8 @@ const SHOTS = {
   home: { eye: [0, 0.35, 10.2], target: [0, 0.1, 0], angle: 0.56, fish: [2.15, -0.05, 0], yaw: -0.82, light: 1 },
   decoys: { eye: [0, 1.5, 11], target: [0, 0.1, 0], angle: 0.6, fish: [2.9, -0.15, -1.8], yaw: -0.75, light: 0.95 },
   case: { eye: [0, 0.25, 9.6], target: [0, 0.05, 0], angle: 0.56, fish: [2.6, -0.3, 0], yaw: -0.5, light: 1 },
+  // The fish swims around whatever lies in the middle of the page.
+  around: { eye: [0, 0.3, 11], target: [0, 0, 0], angle: 0.6, fish: [0, 0, -7], yaw: 1.57, light: 0.8 },
   calm: { eye: [0, 0.2, 11], target: [0, 0, 0], angle: 0.6, fish: [4.6, 0.6, -5.2], yaw: -2.1, light: 0.5 },
 };
 
@@ -130,6 +132,11 @@ export class Abyss {
     const wanted = SHOTS[this.shot];
     for (const key of ["eye", "target", "fish"]) now[key] = now[key].map((value, axis) => ease(value, wanted[key][axis], 2.4, dt));
     for (const key of ["angle", "yaw", "light"]) now[key] = ease(now[key], wanted[key], 2.4, dt);
+    if (this.shot === "around") {
+      const turn = time * 0.16 + 0.9;
+      now.fish = [Math.sin(turn) * 7.4, Math.sin(turn * 1.7) * 0.9, -5.5 + Math.cos(turn) * 3];
+      now.yaw = Math.atan2(Math.cos(turn) * 7.4, -Math.sin(turn) * 3);
+    }
     this.peep = ease(this.peep, this.wanted ?? 0, 5, dt);
     const lean = this.still ? [0, 0] : this.pointer;
     this.lean = (this.lean ?? [0, 0]).map((value, axis) => ease(value, lean[axis], 2.5, dt));
