@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo clippy --release -- -D warnings
+      - run: cargo test --release
+      - run: cargo build --release
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - run: pip install -r tests/requirements.txt
+      - run: playwright install chromium
+      - run: python tests/attack.py
+      - run: python tests/window.py
+      - run: python tests/book.py
+      - name: Write the fingerprint
+        run: (Get-FileHash target/release/judasfile.exe).Hash.ToLower() + "  judasfile.exe" | Tee-Object SHA256.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: judasfile
+          path: |
+            target/release/judasfile.exe
+            SHA256.txt
+
+  # A tag makes a release, with the program built here from the public code.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: judasfile
+      - run: gh release create "$GITHUB_REF_NAME" target/release/judasfile.exe SHA256.txt --repo "$GITHUB_REPOSITORY" --title "JudasFile ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
