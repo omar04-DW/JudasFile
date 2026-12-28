@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>JudasFile, guide d’utilisation</title>
+<link rel="stylesheet" href="../../ui/style.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<section class="sheet cover">
+  <p class="brand"><img src="../../ui/icon.svg" alt="" class="mark">JudasFile</p>
+  <h1>Guide d’utilisation</h1>
+  <p class="lead">Poser de faux fichiers parmi les vrais, et figer le programme qui y touche</p>
+  <p class="foot"><span>Version 1.0.0</span><span>Windows 10 et 11</span></p>
+</section>
+
+<section class="sheet" id="objectif">
+  <h1>À quoi sert JudasFile</h1>
+  <p class="lead">Un voleur de données et un ransomware font la même chose : ils ouvrent tes fichiers, un par un. JudasFile en ajoute quelques faux. Toi, tu ne les ouvres jamais. Si un programme le fait, il se trahit.</p>
+  <ol class="list">
+    <li><h3>Attirer</h3><p>Les leurres ont un nom tentant, comme « Mots de passe.xlsx ». Leur contenu est inventé.</p></li>
+    <li><h3>Reconnaître</h3><p>JudasFile retrouve le programme exact qui touche un leurre, en une quinzaine de millièmes de seconde.</p></li>
+    <li><h3>Figer</h3><p>Un programme suspect est mis en pause avant d’avoir lu le faux fichier. Il ne peut plus toucher les vrais.</p></li>
+    <li><h3>Expliquer</h3><p>Tu vois qui il est, ce qu’il a fait et pourquoi il est suspect. Ensuite, c’est toi qui décides.</p></li>
+  </ol>
+  <div class="box careful">
+    <h3>Ce qu’il ne fait pas</h3>
+    <p>JudasFile ne remplace ni ton antivirus, ni tes sauvegardes. C’est une alarme en plus : elle sonne quand un programme est déjà entré et commence à fouiller. S’il ne passe jamais par un leurre, elle ne sonne pas.</p>
+  </div>
+  <h2>Dans ce guide</h2>
+  <nav class="contents" aria-label="Sommaire">
+    <a href="#principe">Comment le piège se referme<span>3</span></a>
+    <a href="#installer">Installer et démarrer<span>4</span></a>
+    <a href="#poser">Bien poser ses leurres<span>5</span></a>
+    <a href="#exercice">S’entraîner avec une fausse attaque<span>6</span></a>
+    <a href="#alerte">Le jour où ça mord<span>7</span></a>
+    <a href="#affaire">Lire une affaire<span>8</span></a>
+    <a href="#decider">Prendre la bonne décision<span>9</span></a>
+    <a href="#score">Comprendre le score<span>10</span></a>
+    <a href="#profiter">En profiter au maximum<span>11</span></a>
+    <a href="#questions">Questions et limites<span>12</span></a>
+  </nav>
+</section>
+
+<section class="sheet" id="principe">
+  <h1>Comment le piège se referme</h1>
+  <p class="lead">Une baudroie attire ses proies avec une petite lumière. JudasFile fait pareil : la lumière, c’est le faux fichier.</p>
+  <ol class="moments">
+    <li><img src="../images/temps-1.webp" alt="Le poisson attend, sa lumière est verte"><h3>1. Le leurre attend</h3><p>JudasFile demande à Windows de le prévenir avant que quelqu’un ouvre ce fichier. Il ne lit rien et n’utilise presque pas le processeur.</p></li>
+    <li><img src="../images/temps-2.webp" alt="Un programme s’approche de la lumière"><h3>2. Un programme s’approche</h3><p>Il veut ouvrir le faux fichier. Windows le fait patienter et prévient JudasFile : pour l’instant, le programme n’a rien lu.</p></li>
+    <li><img src="../images/temps-3.webp" alt="Les mâchoires se ferment, la lumière devient rouge"><h3>3. JudasFile cherche qui c’est</h3><p>Parmi tous les programmes ouverts, un seul est bloqué sur ce fichier. JudasFile le trouve et vérifie sa signature.</p></li>
+    <li><img src="../images/temps-4.webp" alt="Le programme est coincé entre les dents"><h3>4. Il est figé</h3><p>S’il est suspect, il est mis en pause, avec les programmes qu’il a lancés. Il attend ta décision sans pouvoir bouger.</p></li>
+  </ol>
+  <div class="box"><h3>Et mon antivirus ?</h3><p>Il ouvre aussi les leurres, comme tous les fichiers. JudasFile reconnaît les outils de Windows et les laisse passer. Il compte juste leur visite.</p></div>
+</section>
+
+<section class="sheet" id="installer">
+  <h1>Installer et démarrer</h1>
+  <p class="lead">Un seul fichier, pas d’installation, pas de compte, et aucun droit d’administrateur.</p>
+  <ol class="list">
+    <li><h3>Télécharge le programme</h3><p>Sur la page du projet, ouvre « Releases » et prends <code>judasfile.exe</code>. Range-le dans un dossier où il restera, par exemple <code>C:\Outils</code>.</p></li>
+    <li><h3>Lance-le</h3><p>Windows affiche sans doute un écran bleu : « Windows a protégé votre ordinateur ». C’est normal pour un petit projet gratuit, car une signature officielle coûte cher. Vérifie que le fichier vient bien de la page du projet, puis clique sur « Informations complémentaires » et « Exécuter quand même ».</p></li>
+    <li><h3>Pose tes premiers leurres</h3><p>Garde Documents et Bureau, puis clique sur « Poser 6 leurres ». C’est prêt.</p></li>
+    <li><h3>Fais-le démarrer avec Windows</h3><p>Dans les réglages, active « Démarrer avec Windows ». Un piège ne sert à rien s’il dort.</p></li>
+  </ol>
+  <img src="../images/veille.webp" alt="Page Veille : 6 leurres à l’affût, à côté du poisson">
+  <p class="soft">Tu peux fermer la fenêtre : JudasFile continue, à côté de l’horloge. Un clic sur l’œil la rouvre. Un clic droit permet de mettre en pause ou de quitter. L’œil devient rouge quand un programme est figé.</p>
+</section>
+
+<section class="sheet" id="poser">
+  <h1>Bien poser ses leurres</h1>
+  <p class="lead">Un bon leurre se trouve sur le chemin du voleur, mais pas sur le tien.</p>
+  <img src="../images/leurres.webp" alt="Page Leurres : la liste des faux fichiers de chaque dossier">
+  <div class="two">
+    <div><h3>Où ?</h3><p class="soft">Commence par Documents et Bureau, les premiers dossiers fouillés. Ajoute ensuite les dossiers qui comptent pour toi : photos, cours, travail.</p></div>
+    <div><h3>Combien ?</h3><p class="soft">Trois par dossier suffisent souvent. Certains noms passent en premier dans l’ordre alphabétique : c’est voulu, beaucoup de ransomwares suivent cet ordre.</p></div>
+    <div><h3>Cachés ou visibles ?</h3><p class="soft">Avec « Les cacher à mes yeux », tu ne les vois plus dans l’explorateur. Les programmes, eux, les voient presque toujours.</p></div>
+    <div><h3>Et si je les ouvre moi-même ?</h3><p class="soft">Rien de grave : JudasFile te montre le programme utilisé, et tu le laisses repartir.</p></div>
+  </div>
+  <div class="box"><h3>Dossier partagé dans le cloud</h3><p>Si ton dossier Documents est synchronisé, les leurres le sont aussi. Préviens les personnes avec qui tu le partages : ce sont de faux documents, sans aucune vraie donnée.</p></div>
+  <p class="soft">Dans la liste, passe la souris sur un nom : le document correspondant s’avance dans la scène. La croix le retire. JudasFile n’efface que les fichiers qu’il a écrits lui-même.</p>
+</section>
+
+<section class="sheet" id="exercice">
+  <h1>S’entraîner avec une fausse attaque</h1>
+  <p class="lead">C’est la meilleure façon de comprendre. Un faux ransomware attaque pour de vrai, mais dans un dossier créé pour lui.</p>
+  <img src="../images/exercice.webp" alt="Le faux ransomware est figé : 0 fichier abîmé sur 40">
+  <ol class="list">
+    <li><h3>Clique sur « Lancer une fausse attaque »</h3><p>JudasFile crée 40 fichiers sans valeur et 3 leurres. Un second programme arrive et veut tous les abîmer.</p></li>
+    <li><h3>Regarde le résultat</h3><p>Normalement, 0 fichier abîmé sur 40 : l’intrus touche un leurre d’abord, et il s’arrête là.</p></li>
+    <li><h3>Recommence sans protection</h3><p>Dans les réglages, coupe « Figer les programmes », puis relance l’attaque. Cette fois, les 40 fichiers y passent. N’oublie pas de réactiver le réglage après.</p></li>
+  </ol>
+  <div class="box"><h3>Est-ce dangereux ?</h3><p>Non. L’intrus ne sait travailler que dans le dossier d’exercice, et seulement sur les fichiers de la liste créée pour lui. Il écrit du hasard dans des fichiers vides de sens. Le dossier est effacé à la fin.</p></div>
+</section>
+
+<section class="sheet" id="alerte">
+  <h1>Le jour où ça mord</h1>
+  <p class="lead">Une notification apparaît et la fenêtre s’ouvre. Pas de panique : le programme est figé, tu as tout ton temps.</p>
+  <ol class="list">
+    <li><h3>Ne redémarre pas l’ordinateur</h3><p>Le programme est en pause dans la mémoire. Si tu redémarres, il pourrait revenir libre.</p></li>
+    <li><h3>Ouvre l’affaire et lis son nom</h3><p>Le reconnais-tu ? Viens-tu de le lancer toi-même ? Si oui, c’est peut-être une fausse alerte.</p></li>
+    <li><h3>Regarde les preuves</h3><p>Une seule ouverture, c’est de la curiosité. Des fichiers rendus illisibles, c’est une attaque.</p></li>
+    <li><h3>Décide</h3><p>Dans le doute, arrête-le. Un programme honnête se relance, des fichiers chiffrés ne reviennent pas toujours.</p></li>
+  </ol>
+  <div class="box careful">
+    <h3>Si c’est une vraie attaque</h3>
+    <p>Arrête le programme, puis coupe le Wi-Fi ou débranche le câble réseau. Lance une analyse complète avec ton antivirus. Depuis un autre appareil, change tes mots de passe importants, en commençant par ta boîte mail. Garde le rapport : il aide la personne qui va t’assister. En France, le site cybermalveillance.gouv.fr explique quoi faire ensuite.</p>
+  </div>
+  <div class="two">
+    <div class="eye"><img src="../../icons/judas.png" alt=""><div><h3>Œil vert</h3><p class="soft">Tout est calme, les leurres sont à l’affût.</p></div></div>
+    <div class="eye"><img src="../../icons/alerte.png" alt=""><div><h3>Œil rouge</h3><p class="soft">Un programme est figé et attend ta décision.</p></div></div>
+    <div><h2>Figé</h2><p class="soft">Le programme est en pause. Il ne lit, n’écrit et n’envoie plus rien. Tu peux encore le relancer comme si rien ne s’était passé.</p></div>
+    <div><h2>Surveillé</h2><p class="soft">Un programme signé qui touche un ou deux leurres continue de tourner, mais tu es prévenu. Au troisième, ou dès qu’il en abîme un, il est figé.</p></div>
+  </div>
+</section>
+
+<section class="sheet" id="affaire">
+  <h1>Lire une affaire</h1>
+  <p class="lead">Chaque programme pris a son dossier. Tu le regardes à travers le judas, comme derrière une porte.</p>
+  <img src="../images/affaire.webp" alt="Une affaire : le score, les preuves, et le programme coincé vu par le judas">
+  <table>
+    <tr><th>Partie</th><th>Ce qu’elle dit</th></tr>
+    <tr><td>Le cadran</td><td>Le danger, de 0 à 100. Il additionne les preuves, sans calcul caché.</td></tr>
+    <tr><td>Les preuves</td><td>Chaque point gagné, avec une phrase qui explique pourquoi.</td></tr>
+    <tr><td>Ce qu’il a fait</td><td>Le film des événements, à la seconde près.</td></tr>
+    <tr><td>Qui est-il ?</td><td>Son emplacement, sa commande et qui l’a lancé. « Lancé par » est souvent la ligne la plus utile : un script lancé par un document reçu par mail est très suspect.</td></tr>
+    <tr><td>L’empreinte</td><td>La suite SHA-256 identifie le fichier. Tu peux la chercher sur VirusTotal sans envoyer le programme.</td></tr>
+    <tr><td>Les techniques</td><td>Les numéros MITRE ATT&amp;CK, le vocabulaire commun des équipes de sécurité.</td></tr>
+  </table>
+  <p class="soft">« Enregistrer le rapport » crée une page que tu peux imprimer ou envoyer à quelqu’un qui s’y connaît.</p>
+</section>
+
+<section class="sheet" id="decider">
+  <h1>Prendre la bonne décision</h1>
+  <p class="lead">Trois choix, et aucun n’est pris à ta place.</p>
+  <table>
+    <tr><th>Ton choix</th><th>Ce qui se passe</th><th>Quand le prendre</th></tr>
+    <tr><td>Arrêter ce programme</td><td>Il est fermé, avec ceux qu’il a lancés. Les leurres abîmés sont refaits.</td><td>Tu ne le connais pas, ou tu as un doute.</td></tr>
+    <tr><td>Le laisser repartir</td><td>Il reprend là où il en était.</td><td>Tu l’as lancé toi-même et tu comprends pourquoi il a ouvert ce fichier.</td></tr>
+    <tr><td>Lui faire confiance</td><td>Il pourra toucher tes leurres sans être figé, tant que son fichier ne change pas.</td><td>C’est un outil que tu utilises souvent, comme un logiciel de sauvegarde.</td></tr>
+  </table>
+  <h2>Trois exemples</h2>
+  <ol class="list">
+    <li><h3><code>facture_2291.exe</code>, dans Téléchargements, sans signature</h3><p>Une vraie facture n’est pas un programme. Arrête-le, efface le fichier, puis lance ton antivirus.</p></li>
+    <li><h3>Ton logiciel de sauvegarde, signé par son éditeur</h3><p>C’est son travail d’ouvrir tous les fichiers. Vérifie son emplacement, puis fais-lui confiance.</p></li>
+    <li><h3><code>powershell.exe</code>, lancé par Word</h3><p>PowerShell est honnête, mais il obéit à un script. Un document qui lance des commandes, c’est un piège classique. Arrête-le.</p></li>
+  </ol>
+  <div class="box"><h3>Pourquoi je ne peux pas faire confiance à PowerShell ?</h3><p>Parce qu’il exécute n’importe quel script. Lui faire confiance une fois, ce serait ouvrir la porte à tous les scripts. JudasFile refuse donc, pour toi.</p></div>
+  <p class="soft">Tu as changé d’avis ? Dans les réglages, la croix à côté d’un programme de confiance lui retire ce droit.</p>
+</section>
+
+<section class="sheet" id="score">
+  <h1>Comprendre le score</h1>
+  <p class="lead">Le score est une simple addition, limitée à 100. Tu peux la refaire à la main.</p>
+  <div class="scale">
+    <div><h3>0 à 39, curieux</h3><p class="soft">Il a touché un leurre, sans rien faire de mal.</p></div>
+    <div><h3>40 à 69, suspect</h3><p class="soft">Plusieurs signes sont réunis. À vérifier.</p></div>
+    <div><h3>70 à 100, attaque</h3><p class="soft">Il fouille ou il détruit.</p></div>
+  </div>
+  <table>
+    <tr><th>Points</th><th>Preuve</th><th>Pourquoi</th></tr>
+    <tr><td class="gain">+30</td><td>Un faux fichier ouvert</td><td>Personne n’a de raison de le faire</td></tr>
+    <tr><td class="gain">+15, +25</td><td>Deux leurres, puis trois ou plus</td><td>Un hasard n’arrive pas plusieurs fois</td></tr>
+    <tr><td class="gain">+10</td><td>Trop rapide pour un humain</td><td>Deux leurres en moins de deux secondes</td></tr>
+    <tr><td class="gain">+25</td><td>Contenu modifié</td><td>Le document n’est plus celui que nous avions écrit</td></tr>
+    <tr><td class="gain">+45</td><td>Contenu illisible</td><td>Il ressemble à du hasard, comme un fichier chiffré. Remplace les 25 points</td></tr>
+    <tr><td class="gain">+15</td><td>Fichier renommé</td><td>Les ransomwares ajoutent leur extension</td></tr>
+    <tr><td class="gain">+20</td><td>Fichier supprimé</td><td>L’original disparaît après la copie chiffrée</td></tr>
+    <tr><td class="gain">+20, +25</td><td>Sans signature, ou signature cassée</td><td>Impossible de savoir qui l’a fait, ou il a été modifié</td></tr>
+    <tr><td class="gain">+15</td><td>Lanceur de scripts</td><td>Il obéit à un script, qui peut venir de n’importe où</td></tr>
+    <tr><td class="gain">+10</td><td>Refuse de dire qui il est</td><td>Windows ne nous laisse pas le regarder</td></tr>
+    <tr><td class="gain">+10</td><td>Lancé d’un drôle d’endroit</td><td>Dossier temporaire ou téléchargements</td></tr>
+  </table>
+  <div class="box"><h3>Un score n’est pas une preuve de culpabilité</h3><p>Un petit outil honnête, sans signature, arrive vite à 50. Le score te dit où regarder, pas quoi penser.</p></div>
+</section>
+
+<section class="sheet" id="profiter">
+  <h1>En profiter au maximum</h1>
+  <p class="lead">Dix minutes au début, puis une minute par mois.</p>
+  <ol class="list">
+    <li><h3>Couvre les dossiers qui comptent</h3><p>Demande-toi : « Si je perdais ce dossier demain, est-ce que ça ferait mal ? » Si oui, ajoute trois leurres.</p></li>
+    <li><h3>Refais une fausse attaque chaque mois</h3><p>Comme un exercice incendie. Tu sauras tout de suite quoi faire le vrai jour.</p></li>
+    <li><h3>Garde une sauvegarde débranchée</h3><p>Un disque externe que tu ranges après usage. C’est la seule protection qui marche encore quand tout le reste a échoué.</p></li>
+    <li><h3>Vérifie de temps en temps le journal</h3><p>Chaque ligne dépend de la précédente. Si quelqu’un en change une, JudasFile le voit.</p></li>
+    <li><h3>Laisse peu de programmes de confiance</h3><p>Chacun est une exception. Retire ceux que tu n’utilises plus.</p></li>
+  </ol>
+  <img src="../images/journal.webp" alt="Le journal scellé : chaque ligne porte une empreinte">
+  <div class="box"><h3>Pour les curieux</h3><p>Dans un terminal, <code>judasfile --journal</code> vérifie le journal sans ouvrir la fenêtre, et <code>judasfile --aide</code> montre les autres commandes.</p></div>
+</section>
+
+<section class="sheet" id="questions">
+  <h1>Questions et limites</h1>
+  <dl class="faq">
+    <div><dt>Mes données partent-elles quelque part ?</dt><dd>Non. JudasFile ne se connecte jamais à Internet. Sa fenêtre parle seulement au programme, sur ton ordinateur.</dd></div>
+    <div><dt>Est-ce que ça ralentit l’ordinateur ?</dt><dd>Non. Il ne surveille pas le disque : c’est Windows qui le réveille quand un leurre est touché. Au repos, il prend environ 9 Mo de mémoire.</dd></div>
+    <div><dt>Mon antivirus se méfie de JudasFile, est-ce normal ?</dt><dd>C’est possible, car il met des programmes en pause et contient une fausse attaque. Ne coupe jamais ton antivirus pour lui : lis le code, ou construis-le toi-même.</dd></div>
+    <div><dt>Comment le supprimer proprement ?</dt><dd>Dans les réglages, coupe « Démarrer avec Windows » et clique sur « Retirer tous les leurres ». Quitte avec un clic droit sur l’œil, puis efface le programme et le dossier indiqué en bas des réglages.</dd></div>
+  </dl>
+  <h2>Ce qu’il faut savoir</h2>
+  <ol class="list">
+    <li><h3>Un programme lancé en administrateur résiste</h3><p>Il a plus de droits que JudasFile, qui ne peut pas le figer. Tu es prévenu seulement s’il abîme un leurre.</p></li>
+    <li><h3>Un ransomware peut éviter les leurres</h3><p>S’il attaque d’abord un dossier sans leurre, des fichiers seront perdus avant l’alerte. D’où les sauvegardes.</p></li>
+    <li><h3>Il réagit, il n’empêche pas d’entrer</h3><p>Les mises à jour, la méfiance envers les pièces jointes et l’antivirus restent la première ligne.</p></li>
+    <li><h3>JudasFile doit être lancé</h3><p>S’il est arrêté ou en pause, les leurres sont de simples fichiers. Au redémarrage, il vérifie qu’aucun n’a changé.</p></li>
+  </ol>
+  <div class="box"><h3>Une idée, un problème ?</h3><p>Le code est ouvert et gratuit, sous licence MIT. Tout se passe sur <a href="https://github.com/omar04-DW/JudasFile">github.com/omar04-DW/JudasFile</a>.</p></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+@page { size: 210mm 297mm; margin: 0; }
+html { background: #05090b; scrollbar-width: none; }
+body { width: 794px; margin: 0 auto; font-size: 14px; line-height: 21px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sheet { position: relative; display: flex; flex-direction: column; gap: 20px; width: 794px; height: 1123px; padding: 64px 64px 0; overflow: hidden; background: linear-gradient(200deg, #0d1c20, #070d10 45%); break-after: page; }
+.sheet:last-child { break-after: auto; }
+.sheet h1 { font-size: 42px; line-height: 46px; }
+.sheet h2 { margin-top: 12px; }
+.sheet h3 { font-size: 14px; line-height: 21px; }
+.sheet .lead { max-width: none; font-size: 16px; line-height: 25px; }
+.sheet::after { position: absolute; right: 64px; bottom: 28px; color: var(--muted); font-size: 12px; line-height: 16px; content: counter(sheet); }
+.sheet::before { position: absolute; bottom: 28px; left: 64px; color: var(--muted); font-size: 12px; line-height: 16px; content: "JudasFile, guide d’utilisation"; }
+body { counter-reset: sheet; }
+.sheet { counter-increment: sheet; }
+.sheet p + p { margin-top: -8px; }
+.sheet img:not(.mark) { display: block; width: 100%; border-radius: 14px; }
+.soft, li p { color: var(--soft); }
+
+.cover { padding: 72px 64px; background: #05090b url("../images/couverture.webp") center / cover; }
+.cover::before, .cover::after { content: none; }
+.cover .brand { font-size: 20px; }
+.cover h1 { margin-top: 64px; font-size: 76px; line-height: 78px; }
+.cover .lead { width: 400px; font-size: 19px; line-height: 29px; }
+.cover .foot { position: absolute; right: 64px; bottom: 48px; left: 64px; display: flex; justify-content: space-between; color: var(--soft); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.list { display: flex; flex-direction: column; gap: 16px; counter-reset: point; }
+.list li { position: relative; padding-left: 40px; counter-increment: point; }
+.list li::before { position: absolute; top: -3px; left: 0; color: var(--jade); font: 300 28px/28px var(--display); content: counter(point); }
+.moments { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.moments li { display: flex; flex-direction: column; gap: 8px; }
+.moments h3 { margin-top: 4px; font-size: 16px; line-height: 24px; }
+.box { padding: 16px 20px; border-radius: 14px; background: #13262b; }
+.box.careful { background: #3a1a17; }
+.box p { color: var(--soft); }
+.box.careful p { color: #f3cbc4; }
+.eye { display: flex; align-items: center; gap: 20px; }
+.sheet .eye img { flex: none; width: 112px; }
+.box code { white-space: nowrap; }
+.contents { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.contents a { border-radius: 0; font-size: 14px; display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.contents span { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 8px 16px 8px 0; color: var(--muted); font-size: 13px; font-weight: 400; text-align: left; }
+td { padding: 10px 16px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 500; }
+td + td { color: var(--soft); }
+.gain { width: 64px; color: var(--amber); font: 400 17px/21px var(--display); }
+.scale { display: grid; grid-template-columns: 40fr 30fr 30fr; gap: 4px; }
+.scale div { padding-top: 12px; border-top: 6px solid var(--jade); }
+.scale div:nth-child(2) { border-color: var(--amber); }
+.scale div:nth-child(3) { border-color: var(--coral); }
+.faq { display: flex; flex-direction: column; gap: 14px; }
+.faq dt { font-weight: 500; }
+.faq dd { color: var(--soft); }
+kbd { padding: 1px 7px; border-radius: 5px; background: #1d333a; font: inherit; }
