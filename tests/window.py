@@ -24,6 +24,8 @@ def an_exercise_ends_with_nothing_lost(page, judas):
     page.get_by_role("button", name="Voir les preuves").click()
     page.get_by_role("heading", name="Les preuves").wait_for()
     assert page.get_by_role("button", name="Le laisser repartir").count() == 0
+    number = page.locator(".facts div", has_text="Numéro").locator("dd").inner_text()
+    assert number == str(judas.state()["incidents"][0]["program"]["pid"]), number
     page.get_by_role("button", name="Arrêter ce programme").click()
     page.get_by_text("Exercice. Arrêté par toi").wait_for()
     page.get_by_role("link", name="Veille", exact=True).click()

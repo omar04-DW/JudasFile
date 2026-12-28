@@ -23,7 +23,7 @@ function incident({ at, name, path, kind = "unsigned", signer = "", parents, sta
   const score = Math.min(100, proofs.reduce((sum, proof) => sum + PROOF[proof][0], 0));
   return {
     id: next(), at, last: at, status, drill, foundIn, seen: false, fast: false, frozen: [], score, level: score < 40 ? "curious" : score < 70 ? "suspect" : "attack",
-    program: { pid: { id: 4000 + number * 212, born: "0" }, name, path, command: `"${path}"`, kind, signer, elevated: false, parents, sha256: seal() },
+    program: { pid: 4000 + number * 212, born: "0", name, path, command: `"${path}"`, kind, signer, elevated: false, parents, sha256: seal() },
     evidence: proofs.map((proof) => ({ points: PROOF[proof][0], title: PROOF[proof][1], detail: PROOF[proof][2] })), techniques: techniques.map((name) => ({ id: TECHNIQUE[name][0], name: TECHNIQUE[name][1] })),
     steps: steps.map(([kind, text], index) => ({ at: at + index * 3, kind, decoy: "", text, times: 1 })), touched: Array(touched).fill("x"), changed: [], scrambled: [], renamed: [], deleted: [],
   };

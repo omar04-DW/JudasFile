@@ -43,7 +43,7 @@ export function oneCase({ state, act, go, id, save }) {
   const open = ["frozen", "watched", "refused"].includes(status);
   const decide = (choice) => act("decide", { id, choice });
   const trust = async () => { if (await ask({ title: `Faire confiance à ${program.name} ?`, text: "Il pourra ouvrir tes leurres sans être figé. S’il change, même d’un octet, la confiance s’arrête.", yes: "Lui faire confiance", danger: false })) decide("trust"); };
-  const known = program.pid.id !== 0;
+  const known = program.pid !== 0;
   return h("section", { key: id, class: "case" },
     h("a", { class: "back", href: "#/affaires" }, icon("back"), "Affaires"),
     h("div", { class: "title" }, dial(incident), h("div", null, h("h1", null, nameOf(incident)), h("p", { class: `status ${status}` }, incident.drill && "Exercice. ", STATUS[status]), h("p", { class: "muted" }, signature(program)))),
@@ -59,7 +59,7 @@ export function oneCase({ state, act, go, id, save }) {
     incident.foundIn > 0 && h("p", { class: "muted" }, `Coupable retrouvé en ${duration(incident.foundIn)}, pendant que Windows le faisait attendre`),
     known && [h("h2", null, "Qui est-il ?"),
       h("dl", { class: "facts" },
-        [["Emplacement", program.path], ["Commande", program.command], ["Lancé par", program.parents.join(" ← ")], ["Numéro", program.pid.id], ["Droits", program.elevated ? "Administrateur" : "Les mêmes que toi"], ["Empreinte SHA-256", program.sha256]].filter(([, value]) => value).map(([label, value]) => h("div", { key: label }, h("dt", null, label), h("dd", null, h("code", null, value)))))],
+        [["Emplacement", program.path], ["Commande", program.command], ["Lancé par", program.parents.join(" ← ")], ["Numéro", program.pid], ["Droits", program.elevated ? "Administrateur" : "Les mêmes que toi"], ["Empreinte SHA-256", program.sha256]].filter(([, value]) => value).map(([label, value]) => h("div", { key: label }, h("dt", null, label), h("dd", null, h("code", null, value)))))],
     incident.techniques.length > 0 && [h("h2", null, "Techniques reconnues"),
       h("ul", { class: "techniques" }, incident.techniques.map((technique) => h("li", { key: technique.id }, h("a", { href: `https://attack.mitre.org/techniques/${technique.id.replace(".", "/")}/`, target: "_blank", rel: "noreferrer" }, h("code", null, technique.id), technique.name)))),
       h("p", { class: "muted" }, "Ces numéros viennent de MITRE ATT&CK, le catalogue utilisé par les équipes de sécurité")],
