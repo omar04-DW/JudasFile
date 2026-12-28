@@ -56,6 +56,14 @@ struct Incident {
     fast: bool,
 }
 
+/// Documents, Bureau and so on. The tests use throwaway folders with the same names instead.
+fn folders() -> Vec<(&'static str, PathBuf)> {
+    match std::env::var_os("JUDASFILE_DOSSIERS") {
+        Some(root) => ["Documents", "Bureau", "Images", "Téléchargements"].map(|name| (name, Path::new(&root).join(name))).into(),
+        None => win::personal_folders(),
+    }
+}
+
 fn add(list: &mut Vec<String>, id: &str) -> bool {
     let new = !list.iter().any(|item| item == id);
     if new { list.push(id.into()); }
@@ -210,7 +218,7 @@ impl App {
 
     pub fn state(&self) -> (u64, Json) {
         let inner = self.lock();
-        let folders: Vec<Json> = win::personal_folders().into_iter().filter(|(_, path)| path.is_dir()).map(|(label, path)| map! { "label": label, "path": path.to_string_lossy().into_owned() }).collect();
+        let folders: Vec<Json> = folders().into_iter().filter(|(_, path)| path.is_dir()).map(|(label, path)| map! { "label": label, "path": path.to_string_lossy().into_owned() }).collect();
         let decoys: Vec<Json> = inner.placed.iter().map(|placed| {
             let state = match placed.state { _ if inner.paused && !placed.drill => "paused", State::Waking => "waking", State::Armed => "armed", State::Touched => "touched", State::Damaged => "damaged", State::Lost => "lost" };
             map! { "id": placed.decoy.id.as_str(), "name": placed.decoy.name(), "folder": placed.decoy.folder(), "kind": placed.decoy.extension(), "hidden": placed.decoy.hidden, "state": state, "drill": placed.drill, "born": placed.decoy.born }

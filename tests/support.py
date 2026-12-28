@@ -24,11 +24,13 @@ class Judas:
         self.folder = self.home / "Mes papiers"
         self.folder.mkdir()
         self.data = self.home / "data"
+        for name in ("Documents", "Bureau"):
+            (self.home / name).mkdir()
         self.visitors = []
         self.start()
 
     def start(self):
-        self.process = subprocess.Popen([PROGRAM, "--sans-icone"], env={**os.environ, "JUDASFILE_HOME": str(self.data)})
+        self.process = subprocess.Popen([PROGRAM, "--sans-icone"], env={**os.environ, "JUDASFILE_HOME": str(self.data), "JUDASFILE_DOSSIERS": str(self.home)})
         session = self.data / "session.json"
         def ready():
             try:
